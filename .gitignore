@@ -1,0 +1,22 @@
+# --- Large / regenerable data (fetched or built; not redistributed) ---
+data/*.vcf
+data/*.vcf.gz
+data/*.vcf.gz.tbi
+data/*.npz
+data/empirical_pairs.csv
+data/thousand_g/
+
+# --- Figures (regenerable from data via figure1_scatter.py) ---
+figures/*.png
+figures/*.pdf
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- OS / editor ---
+.DS_Store
+*.swp
