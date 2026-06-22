@@ -67,3 +67,38 @@ def quants(fracs):
 
     return {"pA": pA, "pB": pB, "D": D, "M": M,
             "Dp": Dp, "r2": r2, "C": C, "Delta": Delta}
+
+
+# ---------------------------------------------------------------------------
+# Fisher-simplex geometry + changepoint helpers (used by the §4 animation
+# scripts sim_mc.py / real_mc.py). Additive: the §3 quants() above is unchanged.
+# ---------------------------------------------------------------------------
+
+# tetrahedron vertices for the 4 haplotypes (AB, Ab, aB, ab) in 3-D
+V = np.array([[0, 0, 1.0], [0, 0.95, -0.34],
+              [-0.82, -0.47, -0.34], [0.82, -0.47, -0.34]], float)
+LAB = ["AB", "Ab", "aB", "ab"]
+
+
+def to3d(p):
+    """Project haplotype-fraction rows (..., 4) onto the simplex tetrahedron."""
+    return np.asarray(p) @ V
+
+
+def g2_step(y):
+    """Step-vs-line goodness: how much better a single changepoint fits y than a
+       linear trend. Returns (g2 in [0,1], changepoint index)."""
+    y = np.asarray(y, float)
+    n = len(y)
+    if n < 4:
+        return 0.0, n // 2
+    t = np.arange(n)
+    A = np.polyfit(t, y, 1)
+    rss_lin = np.sum((y - np.polyval(A, t)) ** 2) + 1e-12
+    best = (1e18, n // 2)
+    for k in range(1, n):
+        m1 = y[:k].mean(); m2 = y[k:].mean()
+        rss = ((y[:k] - m1) ** 2).sum() + ((y[k:] - m2) ** 2).sum()
+        if rss < best[0]:
+            best = (rss, k)
+    return max(0.0, 1 - best[0] / rss_lin), best[1]
