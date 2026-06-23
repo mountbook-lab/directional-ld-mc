@@ -8,8 +8,15 @@ EXPANSION (admixture that adds the aB haplotype) under LOW recombination.
 
 The STRICT inclusion is preserved (x_Ab stays ~ 0, so |D'| = 1 and P(B|A) = 1),
 but the partner carrier set B grows, so the tag specificity P(A|B) = x_AB / p_B
-falls. This is the honest mapping of the empirical European P(INS|proxy)
-0.74 -> 0.28 erosion: topology intact, specificity lost.
+falls. Topology intact, specificity lost.
+
+The default example reproduces the manuscript-scale erosion: starting from a
+nested allele with P(A|B) ~ 0.73, the tag specificity decays to ~ 0.10 over
+T = 720 generations while |D'| and P(B|A) stay ~ 1 and the STRICT class is held.
+(The initial frequencies and admixture rate are an illustrative parameterization
+chosen to land on those manuscript values; the qualitative behaviour - STRICT
+preserved, P(A|B) falling - is robust across nearby settings, see the
+parameter_sweeps/ admixture knob.)
 
 Defaults: 2N = 4000, T = 720 generations, absence threshold eps = 1/(2N).
 
@@ -23,11 +30,12 @@ from wf_engine import wf_step, observables, carrier_class, TWO_N_DEFAULT
 OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "outputs", "dynamic_topology")
 
 
-def run(twoN=TWO_N_DEFAULT, T=720, m_aB=0.004, r=1e-4, seed=7, reps=200):
+def run(twoN=TWO_N_DEFAULT, T=720, m_aB=0.0016, r=1e-5, seed=7, reps=400):
     eps = 1.0 / twoN
     rng = np.random.default_rng(seed)
-    # rare A fully nested in common B: x = [AB, Ab, aB, ab]
-    x0 = np.array([0.15, 0.0, 0.25, 0.60])
+    # rare A fully nested in common B, with initial tag specificity
+    # P(A|B) = x_AB / p_B = 0.15 / 0.205 ~ 0.73 (x = [AB, Ab, aB, ab])
+    x0 = np.array([0.15, 0.0, 0.055, 0.795])
     X = np.tile(x0, (reps, 1))
     traj = []
     for t in range(T + 1):

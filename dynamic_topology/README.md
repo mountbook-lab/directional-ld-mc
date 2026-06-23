@@ -48,7 +48,7 @@ A-carriers = `{AB, Ab}`, B-carriers = `{AB, aB}`; inclusion holds when the
 | `mode1_formation.py` | **Formation / persistence** | a rare focal allele A born nested on a common B background stays STRICT under low recombination and peels off (STRICT→PARTIAL) under high recombination |
 | `mode2_visibility.py` | **Visibility change** | on the STRICT face, selection/drift move `r²` (and signed-r) while `|D′|` and `P(B|A)` are invariant — visibility changes, topology does not |
 | `mode3_breaking.py` | **Breakdown** | a recombination/gene-conversion pulse introduces the previously absent forbidden haplotype `Ab`, dropping `|D′|<1` and shifting STRICT→PARTIAL |
-| `specificity_erosion.py` | **Specificity erosion** | STRICT inclusion is preserved (`x_Ab≈0`, `|D′|=1`, `P(B|A)=1`) but partner-allele expansion grows B, so tag specificity `P(A|B)` falls |
+| `specificity_erosion.py` | **Specificity erosion** | STRICT inclusion is preserved (`x_Ab≈0`, `|D′|=1`, `P(B|A)=1`) but partner-allele expansion grows B, so tag specificity `P(A|B)` falls. The default example reproduces the manuscript-scale erosion `P(A|B) ≈ 0.73 → ≈ 0.10` over `T=720` while `|D′|` and `P(B|A)` stay `≈ 1` |
 | `fig2_three_modes.py` | **Figure 2** | the three modes as motions relative to the `|D′|=1` boundary: simplex + (r², |D′|) measure plane + time series |
 
 ## Parameter sweeps
