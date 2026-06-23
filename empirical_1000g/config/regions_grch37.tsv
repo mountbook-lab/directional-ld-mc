@@ -1,0 +1,3 @@
+region	chrom	start	end	build	note
+MHC	6	29700000	33100000	GRCh37	classical MHC / HLA region
+NEGR1	1	71500000	73000000	GRCh37	NEGR1 locus (long-range LD control region)
