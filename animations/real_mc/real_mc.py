@@ -6,7 +6,9 @@ from matplotlib import gridspec
 import matplotlib.pyplot as plt
 plt.rcParams["font.family"]="DejaVu Sans"; plt.rcParams["axes.unicode_minus"]=True
 from PIL import Image
-from mc_common import V,LAB,to3d,quants,g2_step
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "empirical_1000g"))
+from mc_common import V,LAB,to3d,quants,g2_step  # shared LD/simplex core (single source)
 
 z=np.load("data/H_all.npz",allow_pickle=True); H=z["H"]; POS=z["POS"]; supcol=z["supcol"].astype(str)
 POPS=["AFR","EUR","SAS","EAS"]; M={p:H[:,supcol==p].astype(np.float32) for p in POPS}

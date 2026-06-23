@@ -22,7 +22,7 @@ from sklearn.metrics import roc_auc_score
 
 import mc_common
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]  # repo root (script lives in empirical_1000g/)
 NPZ = REPO / "data" / "H_all.npz"
 OUT_CSV = REPO / "results" / "section34_auroc_table.csv"
 

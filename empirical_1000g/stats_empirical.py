@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import spearmanr
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]  # repo root (script lives in empirical_1000g/)
 CSV = REPO / "data" / "empirical_pairs.csv"
 OUT_TXT = REPO / "results" / "stats_empirical_summary.txt"
 

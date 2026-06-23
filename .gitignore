@@ -6,9 +6,16 @@ data/*.npz
 data/empirical_pairs.csv
 data/thousand_g/
 
-# --- Figures (regenerable from data via figure1_scatter.py) ---
+# --- Figures / results (regenerable) ---
 figures/*.png
 figures/*.pdf
+results/*.csv
+results/*.txt
+
+# --- Generated outputs (regenerable; keep READMEs/placeholders) ---
+outputs/**
+!outputs/README.md
+!outputs/**/.gitkeep
 
 # --- Python ---
 __pycache__/

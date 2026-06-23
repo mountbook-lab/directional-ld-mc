@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]  # repo root (script lives in empirical_1000g/)
 CSV = REPO / "data" / "empirical_pairs.csv"
 FIGDIR = REPO / "figures"
 FIGDIR.mkdir(exist_ok=True)

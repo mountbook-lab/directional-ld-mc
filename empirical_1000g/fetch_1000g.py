@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-REPO = Path(__file__).resolve().parent
+REPO = Path(__file__).resolve().parents[1]  # repo root (script lives in empirical_1000g/)
 DATA = REPO / "data"
 PANEL = DATA / "thousand_g" / "integrated_call_samples_v3.20130502.ALL.panel"
 OUT_NPZ = DATA / "H_all.npz"
