@@ -54,6 +54,12 @@ Figures are written to `outputs/fisher_geometry/`.
 | `06_plot_md_leaf.py` | haplotype-frequency contours on the leaf |
 | `07_plot_curvature_surfaces.py` | axis `K(s)` and the flat `s=1/2` curvature surface |
 | `08_plot_mc_representation.py` | image of the leaf in the `(M,C)` representation |
+| `fig1_feasible_domains.py` | **manuscript Figure 1** — feasible `(M,D)` domains, `s∈{0.2,0.3,0.4,0.5}` |
+| `fig2_geometric_portrait.py` | **manuscript Figure 2** — `s=0.3` leaf, √-embedding, `K`-shaded portrait |
+| `fig3_metric_cross_term.py` | **manuscript Figure 3** — normalized cross-term `ρ = g_MD/√(g_MM g_DD)` |
+| `fig4_curvature_surfaces.py` | **manuscript Figure 4** — Gaussian curvature `K(M,D;s)` heatmaps, `s∈{0.3,0.4,0.5}` |
+| `fig5_embedded_leaves.py` | **manuscript Figure 5** — `√x` embedded leaves colored by `K`, `s∈{0.2,0.35,0.5}` |
+| `fig6_wf_drift.py` | **manuscript Figure 6** — Wright–Fisher drift cloud + anisotropy `√(g_DD/g_MM)` |
 | `appendix_checks/check_metric_symmetry.py` | `g_MD = g_DM` |
 | `appendix_checks/check_orthogonality_axes.py` | `g_MD = 0` on `M=0` and `D=0` |
 | `appendix_checks/check_curvature_axis.py` | Brioschi `K(s,0,0)` `=` closed form |
@@ -62,6 +68,48 @@ Figures are written to `outputs/fisher_geometry/`.
 The numbered verification scripts (`01`–`04`) and all `appendix_checks/` scripts
 `assert` their targets and exit non-zero on failure, so they double as a test
 suite.
+
+## Manuscript figures (`fig1`–`fig3`)
+
+Publication reproductions of manuscript Figures 1–3. All three reuse the shared
+`md_leaf.py` core, write a **600-dpi PNG and a vector PDF** to
+`outputs/fisher_geometry/`, print an `EXPECTED / OBSERVED / PASS·FAIL` block, and
+accept `--strict` (exit 1 on any failed check) and `--dpi N`.
+
+```bash
+python fisher_geometry/fig1_feasible_domains.py     # Figure 1
+python fisher_geometry/fig2_geometric_portrait.py   # Figure 2
+python fisher_geometry/fig3_metric_cross_term.py    # Figure 3
+#   … add --strict for a hard exit on any failed assertion
+```
+
+| Figure | Output (PNG + PDF) | Inputs / parameters | Numerical checks |
+|--------|--------------------|---------------------|------------------|
+| **1** `fig1_feasible_domains.py` | `fig1_feasible_domains.{png,pdf}` | `S_VALUES={0.2,0.3,0.4,0.5}`; `NGRID=400`; axis extent `|M|≤2·min(s,1−s)`; the four exact boundary curves (`x11,x00,x10,x01 = 0`); `M=0`/`D=0` reference lines; `D_max=s(1−s)`, `D_min=−s²` markers | every point of the shaded region has all four haplotype freqs `≥ −1e-9` (`md_leaf.numeric_freqs`); `D_max`/`D_min` equal the closed forms |
+| **2** `fig2_geometric_portrait.py` | `fig2_geometric_portrait.{png,pdf}` | `s=0.3`; `NGRID=130`; **boundary exclusion** `SURF_EPS=0.010` (min haplotype freq); square-root embedding `φ_h=2√x_h` → fixed **Helmert** 3-D projection orthogonal to `(1,1,1,1)`; `K` range `[0.30,0.70]`; view `elev=30, azim=−60` | central-point curvature `K(s,0,0)` equals `closed_form_axis_curvature(s)` for `s∈{0.2,0.3,0.4,0.5}` (e.g. `K(0.3,0,0)=0.4405`); `K>0` across the retained surface |
+| **3** `fig3_metric_cross_term.py` | `fig3_metric_cross_term.{png,pdf}` | `S_VALUES={0.2,0.3,0.4,0.5}`; `NGRID=500`; **boundary exclusion** `BOUNDARY_EPS=0.010`; **common** diverging color scale (`RdBu_r`, `±max|ρ|`); black `ρ=0` contour | `|ρ| ≈ 0` on the exact zero lines `M=0` and `D=0` (`≤1e-8`; observed `≤5e-11`) |
+| **4** `fig4_curvature_surfaces.py` | `fig4_curvature_surfaces.{png,pdf}` | `S_VALUES={0.3,0.4,0.5}`; `NGRID=320`; **boundary exclusion** `BOUNDARY_EPS=0.008`; `YlOrRd`, per-panel colorbar; thick black feasible boundary | `K(s,0,0)` = closed form; `s=0.5` leaf has **constant** `K=1/4`; `K>0` on every panel |
+| **5** `fig5_embedded_leaves.py` | `fig5_embedded_leaves.{png,pdf}` | `S_VALUES={0.2,0.35,0.5}`; `NGRID=150`; `SURF_EPS=0.010`; same `√x` Helmert 3-D embedding as Fig 2; **common** `magma` `K` scale; view `elev=20, azim=−62` | `K(s,0,0)` = closed form (`0.8125/0.3489/0.25`); `s=0.5` leaf constant `K=1/4` |
+| **6** `fig6_wf_drift.py` | `fig6_wf_drift.{png,pdf}` | `2N=1000`, `SEED=0`; **statistics/asserts on the full `N_REPL=40,000` replicates**; **plot = fixed `N_PLOT=3,000`-point subsample** (panel A only); panels **(A)/(B)** per the caption | measured `σ_M/σ_D ≈ √8`; `Var(M)`, `Var(D)` match `(1/2N)g⁻¹` (ratio ≈ 1.00); central-curve `√(g_DD/g_MM)` at `s=½` **=** `√8` exactly |
+
+**Figure 6 — statistics vs plotted subsample.** All reported numbers and every
+assertion (the `σ_M/σ_D` ratio and the covariance-vs-`(1/2N)g⁻¹` check) use the
+**full 40,000 one-generation replicates** (matching the manuscript body and
+Section 8). Only the drift cloud drawn in panel (A) is thinned to a **fixed
+3,000-point subsample** (`SEED=0`) for legibility; this subsample never enters a
+statistic. The distinction is stated in the script docstring, in an on-figure
+note in panel (A), and here. Panels are labelled **(A)/(B)** to match the figure
+caption (an earlier draft image mislabelled them A/C).
+
+**Minor-allele / display conventions.** Figure 2 uses the *same* square-root
+Fisher embedding and Helmert 3-D projection as the empirical Fisher-3-sphere
+figure: `y_h = 2√x_h` (radius-2 sphere in ℝ⁴), orthogonally projected onto the
+3-D subspace orthogonal to the symmetric axis `(1,1,1,1)`. This is a
+**visualization of the induced Fisher geometry, not a Euclidean embedding with
+preserved distances** — only the intrinsic Gaussian curvature (computed via the
+Brioschi route, projection-independent) is metric. Figure 3's `BOUNDARY_EPS=0.010`
+is what makes the reported per-panel `max|ρ|` (`0.789/0.818/0.858/0.959` for
+`s=0.2/0.3/0.4/0.5`) finite and stable: `ρ → ±1` as any haplotype frequency → 0.
 
 ## Notes
 
