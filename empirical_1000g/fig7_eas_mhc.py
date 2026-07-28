@@ -62,6 +62,7 @@ DP_STRICT = 1.0 - 1e-9      # exact |D'| == 1 (floating-point strict)
 
 FIG_SUBSAMPLE = 60_000      # pairs drawn for plotting only
 SEED = 0                    # RNG seed for the plotting subsample only
+FIG_DPI = 600               # raster resolution of the main figure (override: --dpi)
 
 # r^2 envelope bin edges for the underlying summary table (boundary pairs)
 ENV_EDGES = np.round(np.arange(0.0, 1.0001, 0.1), 3)
@@ -316,7 +317,7 @@ def envelope_table(r2, absC):
 # --------------------------------------------------------------------------- #
 # Figures
 # --------------------------------------------------------------------------- #
-def make_figures(res, note):
+def make_figures(res, note, dpi=FIG_DPI):
     FIGDIR.mkdir(exist_ok=True)
     # ---- main Figure 7: (A) sqrt-embedding 3-sphere, (B) |C| vs r^2 boundary --
     fig = plt.figure(figsize=(13, 5.4))
@@ -357,9 +358,9 @@ def make_figures(res, note):
                  fontsize=11, y=1.01)
     fig.tight_layout()
     for ext in ("png", "pdf"):
-        fig.savefig(FIGDIR / f"fig7_eas_mhc.{ext}", dpi=300, bbox_inches="tight")
+        fig.savefig(FIGDIR / f"fig7_eas_mhc.{ext}", dpi=dpi, bbox_inches="tight")
     plt.close(fig)
-    print(f"wrote figures/fig7_eas_mhc.png/.pdf  [{note}]")
+    print(f"wrote figures/fig7_eas_mhc.png/.pdf  [{note}; dpi={dpi}]")
 
     # ---- auxiliary diagnostic: r^2 vs |D'| (NOT the Figure 7 replacement) ----
     figd, axd = plt.subplots(figsize=(5.4, 4.6))
@@ -434,6 +435,8 @@ def main():
     ap = argparse.ArgumentParser(description="Figure 7 (EAS MHC subset) reproduction")
     ap.add_argument("--strict", action="store_true",
                     help="exit(1) if any verification check fails")
+    ap.add_argument("--dpi", type=int, default=FIG_DPI,
+                    help=f"raster resolution of the main figure (default {FIG_DPI})")
     args = ap.parse_args()
 
     print(f"loading {NPZ.name} ...")
@@ -473,7 +476,7 @@ def main():
     print(f"wrote {env_path.relative_to(REPO)}")
 
     note = f"subsample {k:,} of {n_elig:,} pairs, seed={SEED}; stats on full set"
-    make_figures(res, note)
+    make_figures(res, note, dpi=args.dpi)
 
     lines, all_pass = verify(res, examples)
 
